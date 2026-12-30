@@ -422,24 +422,24 @@ export function gradeInterviewAnswer(careerSlug: string, answer: string) {
 
 export function smartCoachReply(question: string, ctx: { career?: string; hours?: number; gap?: string }) {
   const q = question.toLowerCase();
-  const career = ctx.career || "your target path";
+  const career = ctx.career || "your career";
   const hours = ctx.hours || 2;
   const mins = Math.round(hours * 60);
 
-  if (/(resume|cv|ats)/.test(q)) {
-    return "3 high-impact internship resume tips:\n- **Action + Tech + Metric:** Write *\"Built X using Y, improving Z by 30%\"*.\n- **Show real proof:** Include live URLs, screenshots, and clean GitHub READMEs.\n- **1 page, scannable:** Group skills cleanly and put strong projects near the top.";
+  if (/(resume|cv|ats|fix my resume)/.test(q)) {
+    return "3 easy tips to fix your resume:\n- **Show numbers:** Write *\"Built an app used by 50 students\"* instead of just *\"Made an app\"*.\n- **Keep it 1 page:** Put your best projects at the top with links.\n- **Simple words:** List the tools you really know clearly.";
   }
   if (/(interview|hr|mock)/.test(q)) {
-    return `Sharpening **${career}** interviews:\n- Use **STAR** (Situation → Task → Action → measurable **Result**).\n- Practice inside **Interview Studio (/prep)** for instant rubric scores on Structure, Depth, Impact & Clarity.\n- Explain *why* you chose tradeoffs — interviewers love engineering judgment.`;
+    return `Easy way to do well in **${career}** interviews:\n- Tell a short story: **Problem → What you did → Result**.\n- Keep it around 1 minute — clear and honest.\n- Practice inside **Interviews (/prep)** to see your score right away!`;
   }
-  if (/(ai|ml|machine learning|data science)/.test(q)) {
-    return "Clean **AI / ML** starting plan:\n- **Weeks 1–2:** Python, NumPy, Pandas & clean exploratory charts.\n- **Weeks 3–4:** Linear algebra/stats intuition + scikit-learn (watch data leakage, track F1/CV!).\n- **Weeks 5–6:** Ship 1 live API/web demo — not just a notebook. Check **`/ml-lab`** to explore real benchmarks!";
+  if (/(ai|ml|machine learning|data)/.test(q)) {
+    return "Simple plan to learn **AI**:\n- **Step 1:** Learn basic Python & working with data.\n- **Step 2:** Try simple projects (like predicting marks or movie picks).\n- **Step 3:** Put 1 working project online to show companies!";
   }
   if (/(plan|hour|schedule|daily|time)/.test(q)) {
-    return `Balanced **${hours} hrs/day (${mins} min)** routine:\n- **${Math.round(mins * 0.4)} min Learn:** One focused topic + 5 bullet takeaways.\n- **${Math.round(mins * 0.45)} min Build/Practice:** Apply without copying solutions.\n- **${Math.max(10, mins - Math.round(mins * 0.85))} min Revise:** Re-test anything that felt shaky.`;
+    return `Easy **${hours} hours/day (${mins} min)** plan:\n- **${Math.round(mins * 0.4)} min — Learn:** Watch or read 1 small topic.\n- **${Math.round(mins * 0.45)} min — Practice:** Try it yourself.\n- **${Math.max(10, mins - Math.round(mins * 0.85))} min — Revise:** Check what was hard.`;
   }
-  if (/(beginner|start|zero|no coding|which career)/.test(q)) {
-    return "Best beginner-friendly tracks:\n- **Software Dev:** Python + Git + 1 CRUD app (6–8 weeks).\n- **Data Analytics:** Excel + SQL + 1 interactive dashboard.\n- **UI/UX, Business Analysis or Govt Prep:** Great paths even without heavy coding.\nTake the **6-part Assessment** to match your interests vs current skills!";
+  if (/(beginner|start|zero|no coding|choose|help me)/.test(q)) {
+    return "Not sure where to start? No problem!\n- **Like coding?** Try Software Dev or AI.\n- **Like numbers?** Try Data Analytics or Finance.\n- **Like designing or people?** Try UI/UX Design, Business, or Govt Exams.\nClick **Find My Career** to take the 2-minute quiz!";
   }
-  return `Focused guidance for **${career}**:\n- **Top priority:** ${ctx.gap || "Complete your daily core milestone consistently."}\n- **Daily split (${hours} hrs/day):** 40% learn · 45% hands-on build · 15% revision.\n- Ask me about **resume tips**, **interview prep**, **AI/ML roadmaps**, or a **2 hrs/day plan**!`;
+  return `Here's a simple tip for **${career}**:\n- Do **one small task today** (${mins} min).\n- Check it off in **My Plan** so you see your progress ring grow.\n- Ask me: **Help me choose**, **Make a daily plan**, or **Fix my resume**!`;
 }

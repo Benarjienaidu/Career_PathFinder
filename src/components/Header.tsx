@@ -8,11 +8,11 @@ import { useCP } from "./CPProvider";
 
 const NAV = [
   { href: "/careers", label: "Careers" },
-  { href: "/ml-lab", label: "ML Lab" },
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/roadmap", label: "Roadmap" },
-  { href: "/diagnostic", label: "Diagnostic" },
-  { href: "/prep", label: "Prep Studio" },
+  { href: "/dashboard", label: "My Plan" },
+  { href: "/roadmap", label: "Step Map" },
+  { href: "/diagnostic", label: "Skill Quiz" },
+  { href: "/prep", label: "Interviews" },
+  { href: "/ml-lab", label: "How It Works" },
 ];
 
 export function Header() {
@@ -21,7 +21,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-black text-white shadow-md shadow-indigo-200">
@@ -37,7 +37,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className={`rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap transition ${
+              className={`rounded-xl px-3.5 py-2 text-sm font-bold whitespace-nowrap transition ${
                 pathname === item.href
                   ? "bg-indigo-50 text-indigo-700"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -49,31 +49,27 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 xl:inline-flex">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Pathfinder AI
-          </span>
           {userEmail ? (
             <button
               type="button"
               onClick={signOut}
-              className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
             >
               Sign Out
             </button>
           ) : (
             <>
-              <Link href="/auth" className="hidden rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 sm:inline-block">
+              <Link href="/auth" className="hidden rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 sm:inline-block">
                 Sign In
               </Link>
-              <Link href="/assessment" className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95">
-                Start Free
+              <Link href="/assessment" className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:opacity-95">
+                Find My Career
               </Link>
             </>
           )}
           <button
             type="button"
-            className="rounded-lg border border-slate-200 p-2 lg:hidden"
+            className="rounded-xl border border-slate-200 p-2 lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle Menu"
           >
@@ -90,7 +86,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold ${
+                className={`rounded-xl px-3 py-2.5 text-sm font-bold ${
                   pathname === item.href ? "bg-indigo-50 text-indigo-700" : "text-slate-700"
                 }`}
               >

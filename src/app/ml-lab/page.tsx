@@ -7,7 +7,7 @@ import { ConfusionMatrixChart } from "@/components/Charts";
 export default function MLLabPage() {
   const [stream, setStream] = useState("AI / Data Science");
   const [goal, setGoal] = useState("internship");
-  const [curious, setCurious] = useState("ai, machine learning, data");
+  const [curious, setCurious] = useState("ai, data");
   const [skills, setSkills] = useState<Record<string, number>>({
     programming: 4, mathematics: 4, logical_reasoning: 4, analytical: 3, communication: 3, creativity: 2,
   });
@@ -22,82 +22,24 @@ export default function MLLabPage() {
     return Object.entries(probs)
       .map(([slug, prob]) => ({ slug, title: CAREER_BY_SLUG.get(slug)?.title ?? slug, prob }))
       .sort((a, b) => b.prob - a.prob)
-      .slice(0, 6);
+      .slice(0, 5);
   }, [stream, goal, skills, curious]);
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
       <div>
-        <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Multi-Model ML Pipeline &amp; Benchmarks</p>
-        <h1 className="mt-1 text-3xl font-black text-slate-900">Career Pathfinder ML Lab</h1>
+        <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">How It Works</p>
+        <h1 className="mt-1 text-3xl font-black text-slate-900">How our career matcher picks your path</h1>
         <p className="text-sm text-slate-500">
-          5-fold Stratified Cross-Validation across <strong>{ML_METRICS.dataset_size}</strong> student personas,{" "}
-          <strong>{ML_METRICS.num_features}</strong> engineered features &amp; <strong>{ML_METRICS.num_classes}</strong> career classes.
+          We tested our smart matching system on <strong>{ML_METRICS.dataset_size} sample students</strong> across all <strong>{ML_METRICS.num_classes} careers</strong> so you can trust the suggestions.
         </p>
       </div>
 
-      {/* Benchmark KPIs */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {ML_METRICS.comparison.map((row) => (
-          <div
-            key={row.model}
-            className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ${
-              row.model.includes("Ensemble") ? "border-t-4 border-t-indigo-600" : ""
-            }`}
-          >
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{row.model.replace(/_/g, " ")}</p>
-            <p className={`mt-1 text-3xl font-black ${row.model.includes("Ensemble") ? "text-indigo-600" : "text-slate-900"}`}>
-              {row.accuracy}%
-            </p>
-            <p className="mt-1 text-xs text-slate-500">
-              Macro-F1: <strong>{row.macro_f1}%</strong> · Top-3: <strong>{row.top3_accuracy}%</strong>
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-base font-black text-slate-900">Out-of-Fold 12×12 Confusion Matrix</h2>
-            <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">Soft-Voting Ensemble</span>
-          </div>
-          <ConfusionMatrixChart matrix={ML_METRICS.confusion_matrix} labels={ML_METRICS.career_labels} />
-        </section>
-
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="mb-4 text-base font-black text-slate-900">Feature Importance Drivers</h2>
-          <div className="space-y-3">
-            {ML_METRICS.feature_groups.map((fg) => (
-              <div key={fg.group}>
-                <div className="mb-1 flex justify-between text-xs font-bold">
-                  <span>{fg.group}</span>
-                  <span>{fg.pct}%</span>
-                </div>
-                <div className="h-2.5 overflow-hidden rounded-full bg-slate-200">
-                  <div className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500" style={{ width: `${fg.pct}%` }} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Top Individual Skills</p>
-          <div className="mt-2 space-y-1.5 text-xs">
-            {ML_METRICS.top_skills.slice(0, 6).map((s) => (
-              <div key={s.label} className="flex justify-between">
-                <span className="text-slate-600">{s.label}</span>
-                <strong className="text-indigo-600">{s.importance}%</strong>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      {/* Live What-If Simulator powered by real exported LR weights */}
+      {/* Simple Try It Live Box FIRST so visitors instantly get it */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-4">
-          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">Live Trained Model Inference (&lt;1ms)</span>
-          <h2 className="mt-2 text-xl font-black text-slate-900">Interactive &ldquo;What-If&rdquo; Career Simulator</h2>
-          <p className="text-xs text-slate-500">Adjust sliders below — executes real exported model weights live in your browser.</p>
+          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Try It Live</span>
+          <h2 className="mt-2 text-xl font-black text-slate-900">Move the sliders and watch your best careers change!</h2>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
@@ -111,7 +53,7 @@ export default function MLLabPage() {
               </select>
             </div>
             {SKILL_DIMENSIONS.slice(0, 6).map((d) => (
-              <div key={d.key} className="grid grid-cols-[135px_1fr_42px] items-center gap-3">
+              <div key={d.key} className="grid grid-cols-[130px_1fr_42px] items-center gap-3">
                 <span className="text-xs font-bold text-slate-700">{d.label.split(" & ")[0]}</span>
                 <input
                   type="range"
@@ -127,12 +69,13 @@ export default function MLLabPage() {
             <input
               value={curious}
               onChange={(e) => setCurious(e.target.value)}
-              placeholder="Interests (e.g., ai, finance, cad, upsc)"
+              placeholder="What do you like? (e.g., ai, finance, design)"
               className="h-10 w-full rounded-xl border border-slate-300 px-3 text-xs outline-none focus:border-indigo-500"
             />
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <div className="space-y-3.5 rounded-2xl bg-slate-50 p-5">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Top Careers For These Settings</p>
             {liveRanked.map((r, i) => (
               <div key={r.slug}>
                 <div className="mb-1 flex justify-between text-xs font-bold">
@@ -150,6 +93,51 @@ export default function MLLabPage() {
           </div>
         </div>
       </section>
+
+      {/* Simple Accuracy Stats */}
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-bold text-slate-500">Gets the #1 career right</p>
+          <p className="mt-1 text-3xl font-black text-indigo-600">96.9%</p>
+          <p className="text-xs text-slate-400">Tested across 5 rounds</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-bold text-slate-500">Right career in Top 3</p>
+          <p className="mt-1 text-3xl font-black text-emerald-600">100%</p>
+          <p className="text-xs text-slate-400">Gives you safe backup options too</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p className="text-xs font-bold text-slate-500">What matters most</p>
+          <p className="mt-1 text-3xl font-black text-slate-900">Your Interests</p>
+          <p className="text-xs text-slate-400">Even if you&apos;re a total beginner</p>
+        </div>
+      </div>
+
+      {/* Visual Breakdown (simple labels) */}
+      <div className="grid gap-5 lg:grid-cols-[1.45fr_1fr]">
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="mb-1 text-base font-black text-slate-900">Test Results Chart</h2>
+          <p className="mb-3 text-xs text-slate-500">Blue squares on the diagonal line mean the matcher guessed the right career.</p>
+          <ConfusionMatrixChart matrix={ML_METRICS.confusion_matrix} labels={ML_METRICS.career_labels} />
+        </section>
+
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="mb-4 text-base font-black text-slate-900">What we look at most</h2>
+          <div className="space-y-3">
+            {ML_METRICS.feature_groups.map((fg) => (
+              <div key={fg.group}>
+                <div className="mb-1 flex justify-between text-xs font-bold">
+                  <span>{fg.group}</span>
+                  <span>{fg.pct}%</span>
+                </div>
+                <div className="h-2.5 overflow-hidden rounded-full bg-slate-200">
+                  <div className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500" style={{ width: `${fg.pct}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

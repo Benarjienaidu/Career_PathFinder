@@ -24,26 +24,25 @@ export default function RoadmapPage() {
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Adaptive Dependency Plan</p>
-          <h1 className="mt-1 text-3xl font-black text-slate-900">{roadmap.career_title} Roadmap</h1>
-          <p className="text-sm text-slate-500">{roadmap.long_term_goal}</p>
+          <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Step-by-Step Map</p>
+          <h1 className="mt-1 text-3xl font-black text-slate-900">Your {roadmap.career_title} Plan</h1>
+          <p className="text-sm text-slate-500">Click any box on the map to open that week&apos;s daily tasks.</p>
         </div>
         <button type="button" onClick={exportJson} className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
-          Export JSON
+          Download Plan
         </button>
       </div>
 
-      {/* Interactive DAG */}
+      {/* Friendly Map */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">Kahn&apos;s Topological Sort · Cycle-Free DAG</span>
-            <h2 className="mt-1 text-lg font-black text-slate-900">Skill Prerequisite Graph</h2>
+            <h2 className="text-lg font-black text-slate-900">What to learn first → last</h2>
+            <p className="text-xs text-slate-500">Green = Done · Blue = Working on it · Yellow = Ready to start</p>
           </div>
-          <div className="flex flex-wrap gap-2 text-[11px] font-bold">
-            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700">Critical Path: {dag.critical_hours}h</span>
-            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-700">Remaining: {dag.remaining_hours}h</span>
-            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">{dag.topo_order.join(" → ")}</span>
+          <div className="flex flex-wrap gap-2 text-xs font-bold">
+            <span className="rounded-full bg-emerald-50 px-3 py-1 text-emerald-700">Total: {dag.critical_hours} hrs</span>
+            <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-700">Left: {dag.remaining_hours} hrs</span>
           </div>
         </div>
         <DAGGraph dag={dag} onSelectWeek={(wk) => setOpenWeek(wk)} />
@@ -64,8 +63,7 @@ export default function RoadmapPage() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
                     <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-indigo-700">Week {w.week_number}</span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-600">{w.phase}</span>
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-700">{done}/{w.tasks.length} done</span>
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-700">{done} of {w.tasks.length} done</span>
                   </div>
                   <h3 className="mt-1 text-base font-black text-slate-900">{w.title}</h3>
                   <p className="text-xs text-slate-500">{w.focus_area}</p>
@@ -76,12 +74,12 @@ export default function RoadmapPage() {
               {isOpen ? (
                 <div className="space-y-3 border-t border-slate-100 p-5">
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl bg-slate-50 p-3 text-xs"><strong className="text-indigo-700">Assignment:</strong> {w.assignment}</div>
-                    <div className="rounded-xl bg-slate-50 p-3 text-xs"><strong className="text-emerald-700">Milestone:</strong> {w.milestone}</div>
+                    <div className="rounded-xl bg-indigo-50/70 p-3 text-xs"><strong className="text-indigo-700">Mini Project / Task:</strong> {w.assignment}</div>
+                    <div className="rounded-xl bg-emerald-50/70 p-3 text-xs"><strong className="text-emerald-700">Goal for this week:</strong> {w.milestone}</div>
                   </div>
                   <div className="space-y-2">
                     {w.tasks.map((t) => (
-                      <div key={t.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
+                      <div key={t.id} className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5 ${t.status === "completed" ? "border-emerald-200 bg-emerald-50/40" : "border-slate-200"}`}>
                         <div>
                           <p className={`text-xs font-bold ${t.status === "completed" ? "line-through text-slate-400" : "text-slate-900"}`}>Day {t.day_number} · {t.title}</p>
                           <p className="text-[11px] text-slate-500">{t.estimated_minutes} min · {t.description}</p>
@@ -89,11 +87,11 @@ export default function RoadmapPage() {
                         <select
                           value={t.status}
                           onChange={(e) => updateTaskStatus(w.week_number, t.id, e.target.value as "pending" | "in_progress" | "completed")}
-                          className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold"
+                          className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold"
                         >
-                          <option value="pending">Pending</option>
-                          <option value="in_progress">In Progress</option>
-                          <option value="completed">Completed</option>
+                          <option value="pending">To Do</option>
+                          <option value="in_progress">Doing</option>
+                          <option value="completed">Done ✓</option>
                         </select>
                       </div>
                     ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send, Sparkles, X } from "lucide-react";
+import { MessageCircle, Send, X } from "lucide-react";
 import { useCP } from "./CPProvider";
 
 interface Msg {
@@ -17,7 +17,7 @@ export function AIAssistantWidget() {
   const [msgs, setMsgs] = useState<Msg[]>([
     {
       role: "bot",
-      text: "Hi! I'm **Pathfinder AI** — ask me about choosing a career, AI/ML roadmaps, 2 hrs/day schedules, resume tips, or interview prep.",
+      text: "Hey! Need help choosing a career, planning your day, or fixing your resume? Ask me anything.",
     },
   ]);
 
@@ -38,9 +38,9 @@ export function AIAssistantWidget() {
         }),
       });
       const data = await res.json();
-      setMsgs((prev) => [...prev, { role: "bot", text: data.reply || "Try asking about resume tips, interviews, or daily plans!" }]);
+      setMsgs((prev) => [...prev, { role: "bot", text: data.reply || "Ask me about careers, daily plans, or resume tips!" }]);
     } catch {
-      setMsgs((prev) => [...prev, { role: "bot", text: "Connection hiccup — please try again." }]);
+      setMsgs((prev) => [...prev, { role: "bot", text: "Oops, please try again in a second." }]);
     } finally {
       setBusy(false);
     }
@@ -69,21 +69,20 @@ export function AIAssistantWidget() {
         onClick={() => setOpen((v) => !v)}
         className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3 text-sm font-extrabold text-white shadow-xl shadow-indigo-300 transition hover:-translate-y-0.5"
       >
-        <span className="h-2 w-2 rounded-full bg-emerald-300" />
-        <Sparkles className="h-4 w-4" />
-        Ask Pathfinder AI
+        <MessageCircle className="h-4 w-4" />
+        Need Help?
       </button>
 
       {open ? (
-        <div className="fixed bottom-20 right-5 z-50 flex h-[500px] w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-gradient-to-r from-slate-900 to-indigo-900 px-4 py-3.5 text-white">
+        <div className="fixed bottom-20 right-5 z-50 flex h-[480px] w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+          <div className="flex items-center justify-between bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3.5 text-white">
             <div>
-              <p className="text-sm font-black">Pathfinder AI Assistant</p>
-              <p className="text-[11px] text-indigo-200">
-                {roadmap ? `Focused on ${roadmap.career_title}` : "Instant 24/7 career guide"}
+              <p className="text-sm font-black">Career Helper</p>
+              <p className="text-[11px] text-indigo-100">
+                {roadmap ? `Helping with ${roadmap.career_title}` : "Fast answers, anytime"}
               </p>
             </div>
-            <button type="button" onClick={() => setOpen(false)} className="rounded-lg bg-white/15 p-1.5 hover:bg-white/25">
+            <button type="button" onClick={() => setOpen(false)} className="rounded-lg bg-white/20 p-1.5 hover:bg-white/30">
               <X className="h-4 w-4" />
             </button>
           </div>
@@ -94,7 +93,7 @@ export function AIAssistantWidget() {
                 key={i}
                 className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                   m.role === "user"
-                    ? "ml-auto rounded-br-sm bg-gradient-to-r from-indigo-600 to-violet-600 text-white"
+                    ? "ml-auto rounded-br-sm bg-indigo-600 text-white"
                     : "rounded-bl-sm border border-slate-200 bg-white text-slate-800"
                 }`}
               >
@@ -103,13 +102,13 @@ export function AIAssistantWidget() {
             ))}
             {busy ? (
               <div className="w-fit rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-500">
-                Thinking...
+                Typing...
               </div>
             ) : null}
           </div>
 
           <div className="flex flex-wrap gap-1.5 border-t border-slate-100 bg-white px-3 pt-2">
-            {["Best beginner path?", "Plan 2 hrs/day", "Resume tips"].map((chip) => (
+            {["Help me choose", "Make a daily plan", "Fix my resume"].map((chip) => (
               <button
                 key={chip}
                 type="button"
@@ -131,7 +130,7 @@ export function AIAssistantWidget() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about careers, AI/ML, prep..."
+              placeholder="Type your question..."
               className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-indigo-500"
             />
             <button

@@ -36,9 +36,9 @@ export default function DiagnosticPage() {
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Self-Rated vs Verified Ability</p>
-          <h1 className="mt-1 text-3xl font-black text-slate-900">Objective Skill Diagnostic</h1>
-          <p className="text-sm text-slate-500">{DIAGNOSTIC_QUESTIONS.length} calibrated questions to uncover Hidden Strengths &amp; Overconfident Gaps.</p>
+          <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">5-Minute Check</p>
+          <h1 className="mt-1 text-3xl font-black text-slate-900">Quick Skill Quiz</h1>
+          <p className="text-sm text-slate-500">Test what you already know and find your strongest skills.</p>
         </div>
         <span className="rounded-full bg-slate-900 px-3.5 py-1.5 font-mono text-xs font-bold text-white">{timerStr}</span>
       </div>
@@ -46,26 +46,28 @@ export default function DiagnosticPage() {
       {result ? (
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-2xl font-black text-slate-900">
-            Verified Score: {result.overall_score_pct}% ({result.correct_count}/{result.total_count})
+            Your Score: {result.overall_score_pct}% ({result.correct_count} of {result.total_count} right!)
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {result.calibration.map((c) => (
-              <div key={c.skill} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <strong className="text-xs capitalize text-slate-900">{c.skill.replace(/_/g, " ")}</strong>
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                    c.status === "hidden_strength" ? "bg-emerald-50 text-emerald-700" : c.status === "overconfident_gap" ? "bg-rose-50 text-rose-700" : "bg-indigo-50 text-indigo-700"
-                  }`}>
-                    {c.status.replace(/_/g, " ")}
-                  </span>
+            {result.calibration.map((c) => {
+              const label = c.status === "hidden_strength" ? "Stronger than you thought!" : c.status === "overconfident_gap" ? "Needs more practice" : "Right on target";
+              return (
+                <div key={c.skill} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <strong className="text-xs capitalize text-slate-900">{c.skill.replace(/_/g, " ")}</strong>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      c.status === "hidden_strength" ? "bg-emerald-50 text-emerald-700" : c.status === "overconfident_gap" ? "bg-rose-50 text-rose-700" : "bg-indigo-50 text-indigo-700"
+                    }`}>
+                      {label}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-600">{c.correct} of {c.total} correct · Quiz level: <strong>{c.verified}/5</strong></p>
                 </div>
-                <p className="mt-1 text-xs text-slate-600">Quiz: {c.correct}/{c.total} · Verified <strong>{c.verified}/5</strong> vs Self-Rated <strong>{c.self_rated}/5</strong></p>
-                <p className="mt-1 text-[11px] text-slate-500">{c.note}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <Link href="/dashboard" className="mt-5 inline-block rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white">
-            Back to Dashboard →
+            Back to My Plan →
           </Link>
         </section>
       ) : null}
@@ -74,12 +76,12 @@ export default function DiagnosticPage() {
         {DIAGNOSTIC_QUESTIONS.map((q, idx) => (
           <div key={q.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-indigo-700">
-              Q{idx + 1} · {q.skill.replace(/_/g, " ")}
+              Question {idx + 1} · {q.skill.replace(/_/g, " ")}
             </span>
             <p className="mt-2 text-sm font-bold text-slate-900">{q.q}</p>
             <div className="mt-3 space-y-2">
               {q.options.map((opt, oIdx) => (
-                <label key={opt} className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-2 text-xs hover:bg-slate-50">
+                <label key={opt} className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs hover:bg-slate-50">
                   <input
                     type="radio"
                     name={q.id}
@@ -94,7 +96,7 @@ export default function DiagnosticPage() {
           </div>
         ))}
         <button type="submit" className="w-full rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3.5 text-sm font-extrabold text-white shadow-md hover:opacity-95">
-          Grade &amp; Calibrate My Skills
+          Check My Score →
         </button>
       </form>
     </div>

@@ -62,9 +62,9 @@ export default function AssessmentPage() {
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Personalized Discovery</p>
-          <h1 className="mt-1 text-3xl font-black text-slate-900">Let&apos;s understand you first</h1>
-          <p className="text-sm text-slate-500">We separate what you enjoy from what you currently know — beginners are never rejected.</p>
+          <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">2-Minute Quiz</p>
+          <h1 className="mt-1 text-3xl font-black text-slate-900">Tell us about yourself</h1>
+          <p className="text-sm text-slate-500">Easy questions — even if you&apos;re a total beginner, we&apos;ll help you start.</p>
         </div>
         <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">Step {step + 1} of {STEP_LABELS.length}</span>
       </div>

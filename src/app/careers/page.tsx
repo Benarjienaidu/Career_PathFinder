@@ -6,6 +6,8 @@ import { Search } from "lucide-react";
 import { CAREERS } from "@/lib/engine";
 import { useCP } from "@/components/CPProvider";
 
+const ICONS = ["💻", "🤖", "📊", "🛡️", "⚙️", "🔌", "📋", "💰", "🎨", "🔬", "🏛️", "🚀"];
+
 export default function CareersPage() {
   const router = useRouter();
   const { selectCareer } = useCP();
@@ -28,9 +30,9 @@ export default function CareersPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
       <div>
-        <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Career Catalog</p>
-        <h1 className="mt-1 text-3xl font-black text-slate-900">Explore {CAREERS.length} diverse career paths</h1>
-        <p className="text-sm text-slate-500">Technology, core engineering, data &amp; AI, business, finance, design, research, public service &amp; startups.</p>
+        <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-600">All Careers</p>
+        <h1 className="mt-1 text-3xl font-black text-slate-900">Pick from {CAREERS.length} real careers</h1>
+        <p className="text-sm text-slate-500">Tech, business, design, engineering, government exams &amp; startups.</p>
       </div>
 
       <div className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -56,15 +58,15 @@ export default function CareersPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((c) => (
+        {filtered.map((c, idx) => (
           <div
             key={c.slug}
             className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             style={{ borderTop: `4px solid ${c.accent}` }}
           >
             <div className="flex items-center justify-between gap-2">
+              <span className="text-2xl">{ICONS[idx % ICONS.length]}</span>
               <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">{c.domain}</span>
-              <span className="text-[11px] font-semibold text-slate-400">{c.modules.length} modules</span>
             </div>
             <h2 className="mt-2 text-lg font-extrabold text-slate-900">{c.title}</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">{c.tagline}</p>
@@ -81,7 +83,7 @@ export default function CareersPage() {
                 onClick={() => handleBuild(c.slug)}
                 className="flex-1 rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white hover:bg-indigo-700"
               >
-                Build Roadmap →
+                Build My Plan →
               </button>
             </div>
           </div>
