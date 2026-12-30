@@ -1,16 +1,33 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { buildModuleDag } from "@/lib/engine";
 import { useCP } from "@/components/CPProvider";
 import { DAGGraph } from "@/components/Charts";
 
 export default function RoadmapPage() {
-  const { roadmap, updateTaskStatus } = useCP();
+  const { ready, roadmap, updateTaskStatus } = useCP();
   const [openWeek, setOpenWeek] = useState<number>(1);
   const dag = useMemo(() => (roadmap ? buildModuleDag(roadmap) : null), [roadmap]);
 
-  if (!roadmap || !dag) return null;
+  if (!roadmap || !dag) {
+    if (!ready) return null;
+    return (
+      <div className="mx-auto max-w-lg px-4 py-20 text-center">
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+          <p className="text-4xl">🗺️</p>
+          <h1 className="mt-3 text-2xl font-black text-slate-900">No plan yet!</h1>
+          <p className="mt-2 text-sm text-slate-500">
+            Take the 2-minute quiz first and pick a career to unlock your personal step-by-step map.
+          </p>
+          <Link href="/assessment" className="mt-6 inline-block rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:opacity-95">
+            Find My Career →
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   const exportJson = () => {
     const blob = new Blob([JSON.stringify(roadmap, null, 2)], { type: "application/json" });

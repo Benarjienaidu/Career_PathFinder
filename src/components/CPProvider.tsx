@@ -92,23 +92,17 @@ export function CPProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let active = true;
     const init = async () => {
-      // Load local cache first for instant paint
+      // Load local cache only if this user actually completed the quiz previously
       try {
         const cached = JSON.parse(localStorage.getItem(LS_KEY) || "null");
         if (cached && active) {
           if (cached.assessment) setAssessment(cached.assessment);
-          if (cached.recommendations) setRecommendations(cached.recommendations);
+          if (Array.isArray(cached.recommendations)) setRecommendations(cached.recommendations);
           if (cached.roadmap) setRoadmap(cached.roadmap);
           if (cached.projectProgress) setProjectProgress(cached.projectProgress);
           if (cached.prepChecklist) setPrepChecklist(cached.prepChecklist);
-          if (cached.diagnostics) setDiagnostics(cached.diagnostics);
-          if (cached.interviews) setInterviews(cached.interviews);
-        } else if (active) {
-          const recs = recommendCareers(DEFAULT_ASSESSMENT, 4);
-          const rm = buildRoadmapForCareer("ai-ml", 2.5, 6, DEFAULT_ASSESSMENT.skill_levels);
-          setAssessment(DEFAULT_ASSESSMENT);
-          setRecommendations(recs);
-          setRoadmap(rm);
+          if (Array.isArray(cached.diagnostics)) setDiagnostics(cached.diagnostics);
+          if (Array.isArray(cached.interviews)) setInterviews(cached.interviews);
         }
       } catch {
         /* ignore */
@@ -246,6 +240,14 @@ export function CPProvider({ children }: { children: React.ReactNode }) {
     setUserId(null);
     setUserEmail(null);
     setUserName("Explorer");
+    setAssessment(null);
+    setRecommendations([]);
+    setRoadmap(null);
+    setProjectProgress({});
+    setPrepChecklist({});
+    setDiagnostics([]);
+    setInterviews([]);
+    try { localStorage.removeItem(LS_KEY); } catch { /* ignore */ }
     toast("Signed out safely.");
   };
 

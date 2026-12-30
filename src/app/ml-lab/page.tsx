@@ -38,8 +38,9 @@ export default function MLLabPage() {
       {/* Simple Try It Live Box FIRST so visitors instantly get it */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-4">
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Try It Live</span>
+          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Preview Demo</span>
           <h2 className="mt-2 text-xl font-black text-slate-900">Move the sliders and watch your best careers change!</h2>
+          <p className="mt-1 text-xs text-slate-500">Already trained &amp; tested on {ML_METRICS.dataset_size} sample students. This is just a preview — your real results are saved only after you finish <strong>Find My Career</strong>.</p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">

@@ -7,12 +7,29 @@ import { useCP } from "@/components/CPProvider";
 
 export default function ResultsPage() {
   const router = useRouter();
-  const { recommendations, selectCareer } = useCP();
+  const { ready, recommendations, selectCareer } = useCP();
 
   const pick = async (slug: string) => {
     await selectCareer(slug);
     router.push("/dashboard");
   };
+
+  if (ready && recommendations.length === 0) {
+    return (
+      <div className="mx-auto max-w-lg px-4 py-20 text-center">
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+          <p className="text-4xl">🧭</p>
+          <h1 className="mt-3 text-2xl font-black text-slate-900">Take the test first!</h1>
+          <p className="mt-2 text-sm text-slate-500">
+            Answer a few easy questions (takes 2 minutes) and we&apos;ll show your personal career matches right here.
+          </p>
+          <Link href="/assessment" className="mt-6 inline-block rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:opacity-95">
+            Find My Career →
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">

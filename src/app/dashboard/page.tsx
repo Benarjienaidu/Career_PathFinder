@@ -12,10 +12,16 @@ export default function DashboardPage() {
   if (!roadmap) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <h1 className="text-2xl font-black text-slate-900">Let&apos;s pick your career first</h1>
-        <Link href="/assessment" className="mt-5 inline-block rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white">
-          Find My Career →
-        </Link>
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+          <p className="text-4xl">🎯</p>
+          <h1 className="mt-3 text-2xl font-black text-slate-900">Let&apos;s pick your career first</h1>
+          <p className="mt-2 text-sm text-slate-500">
+            Every new student starts fresh. Take the 2-minute quiz to build your own daily plan.
+          </p>
+          <Link href="/assessment" className="mt-6 inline-block rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:opacity-95">
+            Find My Career →
+          </Link>
+        </div>
       </div>
     );
   }
