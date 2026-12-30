@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { Check, Copy, Mic, MicOff, RefreshCw, Sparkles } from "lucide-react";
 import { CAREER_BY_SLUG, CAREERS, gradeInterviewAnswer } from "@/lib/engine";
 import { useCP } from "@/components/CPProvider";
@@ -187,7 +188,13 @@ export default function PrepPage() {
           <h1 className="mt-1 text-3xl font-black text-slate-900">Prep Studio</h1>
           <p className="text-sm text-slate-500">Practice interviews, write stronger resume lines, solve quick tests &amp; track readiness.</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/resume-analyzer"
+            className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:opacity-95"
+          >
+            Open AI Resume Analyzer →
+          </Link>
           <span className="text-xs font-bold text-slate-500">Career:</span>
           <select
             value={careerSlug}
@@ -363,9 +370,17 @@ export default function PrepPage() {
       {tab === "resume" ? (
         <div className="grid gap-5 lg:grid-cols-2">
           <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="mb-3 flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-indigo-600" />
-              <h2 className="text-xl font-black text-slate-900">Turn weak resume lines into strong ones</h2>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-indigo-600" />
+                <h2 className="text-xl font-black text-slate-900">Turn weak resume lines into strong ones</h2>
+              </div>
+              <Link
+                href="/resume-analyzer"
+                className="text-xs font-extrabold text-indigo-600 hover:underline"
+              >
+                Full Resume Analyzer →
+              </Link>
             </div>
             <p className="mb-4 text-xs text-slate-500">Fill in 3 quick boxes — get 3 clean lines ready to paste into your resume.</p>
 
