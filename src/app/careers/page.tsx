@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { CAREERS } from "@/lib/engine";
 import { useCP } from "@/components/CPProvider";
+import { TiltCard } from "@/components/TiltCard";
 
 const ICONS = ["💻", "🤖", "📊", "🛡️", "⚙️", "🔌", "📋", "💰", "🎨", "🔬", "🏛️", "🚀"];
 
@@ -59,9 +60,9 @@ export default function CareersPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((c, idx) => (
-          <div
+          <TiltCard
             key={c.slug}
-            className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-xl"
             style={{ borderTop: `4px solid ${c.accent}` }}
           >
             <div className="flex items-center justify-between gap-2">
@@ -86,7 +87,7 @@ export default function CareersPage() {
                 Build My Plan →
               </button>
             </div>
-          </div>
+          </TiltCard>
         ))}
       </div>
     </div>

@@ -52,7 +52,7 @@ const DEFAULT_ASSESSMENT: AssessmentInput = {
 };
 
 const CPContext = createContext<CPState | null>(null);
-const LS_KEY = "career_pathfinder_state_v1";
+const LS_KEY = "career_pathfinder_state_v2";
 
 export function CPProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
@@ -92,8 +92,9 @@ export function CPProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let active = true;
     const init = async () => {
-      // Load local cache only if this user actually completed the quiz previously
+      // Wipe old pre-filled v1 cache so every user starts genuinely fresh
       try {
+        localStorage.removeItem("career_pathfinder_state_v1");
         const cached = JSON.parse(localStorage.getItem(LS_KEY) || "null");
         if (cached && active) {
           if (cached.assessment) setAssessment(cached.assessment);
